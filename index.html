@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mymensingh Engineering College | EEE-18 Batch Portal</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0052CC',
+                            cyan: '#00F2FE',
+                            amber: '#FFB800',
+                            dark: '#070B14',
+                            cardDark: '#0F172A',
+                            cardBorder: '#1E293B'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Animated Styles -->
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Fixed Full-Page Background Grid */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        }
+
+        .light .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(0, 82, 204, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 82, 204, 0.05) 1px, transparent 1px);
+        }
+
+        .electric-glow {
+            box-shadow: 0 0 25px -5px rgba(0, 242, 254, 0.4);
+        }
+
+        .glow-amber {
+            box-shadow: 0 0 25px -5px rgba(255, 184, 0, 0.4);
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .light .glass-panel {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(0, 82, 204, 0.12);
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .animate-pulse-slow {
+            animation: pulseGlow 4s infinite ease-in-out;
+        }
+
+        /* Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .animate-marquee {
+            display: flex;
+            width: 200%;
+            animation: marquee 25s linear infinite;
+        }
+
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070B14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00F2FE;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-100 min-h-screen selection:bg-brand-cyan selection:text-brand-dark transition-colors duration-300 light:bg-slate-50 light:text-slate-800 relative">
+
+    <!-- FULL PAGE ANIMATED BACKGROUND CANVAS -->
+    <canvas id="fullSiteBgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-40 dark:opacity-30"></canvas>
+
+    <!-- Glowing Background Blobs -->
+    <div class="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-cyan/10 rounded-full blur-[140px] pointer-events-none animate-pulse-slow z-0"></div>
+    <div class="fixed bottom-10 right-10 w-[400px] h-[400px] bg-brand-blue/15 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- MAIN WRAPPER WITH Z-INDEX FOR CONTENT -->
+    <div class="relative z-10 bg-grid-pattern min-h-screen flex flex-col">
+
+        <!-- Top Navigation Bar -->
+        <header class="sticky top-0 z-40 glass-panel border-b border-slate-800 dark:border-slate-800/80 light:border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20">
+                    
+                    <!-- Logo & Brand Info -->
+                    <div class="flex items-center gap-3 group relative">
+                        <div id="mainLogoContainer" onclick="openModal('logoModal')" class="relative w-12 h-12 flex items-center justify-center rounded-xl bg-slate-900/80 border border-brand-cyan/40 p-0.5 group-hover:border-brand-cyan transition-all duration-300 cursor-pointer overflow-hidden" title="Click to upload or change logo">
+                            <!-- Official MEC Emblem Vector -->
+                            <svg id="defaultLogoSvg" class="w-11 h-11 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 500 500" fill="none">
+                                <path d="M250,20 L272,20 L278,55 L310,63 L336,37 L352,52 L339,87 L368,103 L402,88 L412,108 L386,134 L409,158 L444,152 L448,174 L413,196 L428,226 L461,238 L457,260 L421,268 L421,300 L452,320 L442,340 L409,333 L391,359 L414,387 L396,403 L366,388 L343,410 L354,445 L332,455 L310,425 L278,435 L272,470 L250,470 L244,435 L212,425 L190,455 L168,445 L179,410 L157,388 L127,403 L109,387 L131,359 L113,333 L80,340 L70,320 L101,300 L101,268 L65,260 L61,238 L94,226 L109,196 L74,174 L78,152 L113,158 L136,134 L110,108 L120,88 L154,103 L183,87 L170,52 L186,37 L212,63 L244,55 Z" fill="#0A1880" stroke="#00A2E8" stroke-width="8"/>
+                                <circle cx="250" cy="250" r="185" fill="#0A1880" stroke="#00A2E8" stroke-width="6"/>
+                                <path id="textPathMec" d="M 95,250 A 155,155 0 1,1 405,250" fill="none"/>
+                                <text font-family="'Outfit', sans-serif" font-weight="bold" font-size="28" fill="#FFFFFF">
+                                    <textPath href="#textPathMec" startOffset="50%" text-anchor="middle">Mymensingh Engineering College</textPath>
+                                </text>
+                                <path id="textPathMecSub" d="M 405,250 A 155,155 0 0,1 95,250" fill="none"/>
+                                <text font-family="'Outfit', sans-serif" font-weight="bold" font-size="26" fill="#FFFFFF">
+                                    <textPath href="#textPathMecSub" startOffset="50%" text-anchor="middle">• Mymensingh-Bangladesh •</textPath>
+                                </text>
+                                <circle cx="250" cy="250" r="130" fill="#FFFDE0" stroke="#00A2E8" stroke-width="5"/>
+                                <line x1="250" y1="120" x2="250" y2="380" stroke="#00A2E8" stroke-width="3"/>
+                                <line x1="137" y1="185" x2="363" y2="315" stroke="#00A2E8" stroke-width="3"/>
+                                <line x1="137" y1="315" x2="363" y2="185" stroke="#00A2E8" stroke-width="3"/>
+                                <rect x="230" y="140" width="40" height="35" fill="none" stroke="#000" stroke-width="3"/>
+                                <line x1="230" y1="152" x2="270" y2="152" stroke="#000" stroke-width="2"/>
+                                <line x1="230" y1="164" x2="270" y2="164" stroke="#000" stroke-width="2"/>
+                                <path d="M310,185 L320,240 M330,185 L320,240 M305,200 L335,200 M300,215 L340,215 M310,200 L330,215 M330,200 L310,215" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M305,275 L315,325 M325,275 L315,325 M300,290 L330,290 M305,290 L325,305 M325,290 L305,305" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+                                <rect x="230" y="300" width="40" height="40" fill="#000"/>
+                                <circle cx="250" cy="318" r="8" fill="#FFF"/>
+                                <path d="M250,326 L250,340 M230,310 L215,310 M230,330 L215,330 M270,310 L285,310 M270,330 L285,330" stroke="#000" stroke-width="3"/>
+                                <circle cx="180" cy="210" r="14" fill="none" stroke="#000" stroke-width="4"/>
+                                <circle cx="202" cy="232" r="10" fill="none" stroke="#000" stroke-width="3"/>
+                                <path d="M215,225 L285,225 L285,260 L250,275 L215,260 Z" fill="#00A2E8" stroke="#0052CC" stroke-width="2"/>
+                                <text x="250" y="252" font-family="'Outfit', sans-serif" font-weight="800" font-size="19" fill="#FFFFFF" text-anchor="middle">2007</text>
+                            </svg>
+
+                            <img id="customLogoImg" src="" alt="Custom Logo" class="hidden w-full h-full object-contain rounded-lg">
+                            
+                            <div class="absolute inset-0 bg-slate-950/70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded-xl">
+                                <i class="fa-solid fa-camera text-brand-cyan text-xs"></i>
+                            </div>
+                        </div>
+
+                        <div>
+                            <a href="#home" class="flex items-center gap-2">
+                                <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent light:from-slate-900 light:to-slate-700">
+                                    MEC EEE '18
+                                </span>
+                                <span class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase rounded-full bg-brand-cyan/10 text-brand-cyan border border-brand-cyan/20">
+                                    BATCH 18
+                                </span>
+                            </a>
+                            <p class="text-xs text-slate-400 font-medium light:text-slate-500">Mymensingh Engineering College</p>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Navigation Links -->
+                    <nav class="hidden md:flex items-center gap-1 bg-slate-900/80 p-1.5 rounded-full border border-slate-800 light:bg-slate-200/80 light:border-slate-300">
+                        <a href="#home" class="px-4 py-2 text-sm font-medium rounded-full text-brand-cyan bg-brand-blue/20 light:bg-white light:shadow-sm transition-all">Home</a>
+                        <a href="#members" class="px-4 py-2 text-sm font-medium rounded-full text-slate-300 hover:text-white light:text-slate-600 light:hover:text-slate-900 transition-all">Engineers</a>
+                        <a href="#notices" class="px-4 py-2 text-sm font-medium rounded-full text-slate-300 hover:text-white light:text-slate-600 light:hover:text-slate-900 transition-all">Notice Board</a>
+                        <a href="#gallery" class="px-4 py-2 text-sm font-medium rounded-full text-slate-300 hover:text-white light:text-slate-600 light:hover:text-slate-900 transition-all">Gallery</a>
+                        <a href="#playground" class="px-4 py-2 text-sm font-medium rounded-full text-slate-300 hover:text-white light:text-slate-600 light:hover:text-slate-900 transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-wave-square text-brand-amber"></i> Sim Scope
+                        </a>
+                    </nav>
+
+                    <!-- Action Controls -->
+                    <div class="flex items-center gap-3">
+                        <!-- Theme Toggle -->
+                        <button id="themeToggle" class="w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-slate-300 hover:text-brand-cyan light:bg-slate-200 light:border-slate-300 light:text-slate-700 transition-all" title="Toggle Theme">
+                            <i class="fa-solid fa-moon dark:hidden"></i>
+                            <i class="fa-solid fa-sun hidden dark:block text-brand-amber"></i>
+                        </button>
+
+                        <!-- Universal Submit Info Trigger -->
+                        <button onclick="openUniversalSubmitModal('student')" class="hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-blue to-cyan-500 text-white font-semibold text-xs font-mono hover:brightness-110 shadow-lg shadow-brand-blue/20 transition-all">
+                            <i class="fa-solid fa-user-plus text-xs"></i>
+                            <span>Submit Profile Info</span>
+                        </button>
+
+                        <!-- Mobile Menu Button -->
+                        <button id="mobileMenuBtn" class="md:hidden w-10 h-10 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-slate-300">
+                            <i class="fa-solid fa-bars text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobileMenu" class="hidden md:hidden border-t border-slate-800 bg-brand-dark/95 p-4 space-y-2 light:bg-white">
+                <a href="#home" class="block px-4 py-2.5 rounded-lg text-brand-cyan bg-brand-blue/20 font-medium">Home</a>
+                <a href="#members" class="block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800">Engineers (Batch)</a>
+                <a href="#notices" class="block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800">Notice Board</a>
+                <a href="#gallery" class="block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800">Gallery</a>
+                <a href="#playground" class="block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800">EEE Wave Simulation</a>
+                <button onclick="openUniversalSubmitModal('student')" class="w-full mt-2 px-4 py-2.5 rounded-lg bg-brand-blue text-white font-medium text-center">
+                    Submit Student Profile / Updates
+                </button>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="home" class="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Hero Left Content -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-brand-cyan/30 text-xs font-mono text-brand-cyan light:bg-slate-200 light:text-brand-blue">
+                            <span class="w-2 h-2 rounded-full bg-brand-cyan animate-ping"></span>
+                            <span>DEPARTMENT OF ELECTRICAL & ELECTRONIC ENGINEERING</span>
+                        </div>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-white light:text-slate-900">
+                            Energized by <span class="bg-gradient-to-r from-brand-cyan via-blue-400 to-brand-amber bg-clip-text text-transparent">Passion</span>,<br/>
+                            Wired for <span class="underline decoration-brand-cyan/50 underline-offset-8">Innovation</span>.
+                        </h1>
+
+                        <p class="text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 font-light leading-relaxed light:text-slate-600">
+                            Welcome to the official digital hub of <strong class="text-white font-semibold light:text-slate-900">EEE-18 Batch</strong> at Mymensingh Engineering College (MEC). Bringing together power systems, microelectronics, signal processing, and the moments that connect us all.
+                        </p>
+
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-4">
+                            <a href="#members" class="px-6 py-3.5 rounded-xl bg-brand-cyan text-slate-950 font-bold hover:bg-cyan-300 transition-all duration-300 flex items-center gap-2 electric-glow">
+                                <span>Explore Student Directory</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                            <button onclick="openUniversalSubmitModal('student')" class="px-6 py-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 text-slate-200 font-semibold border border-slate-700 light:bg-slate-200 light:text-slate-800 light:border-slate-300 transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-id-card text-brand-amber"></i>
+                                <span>Submit Your Info</span>
+                            </button>
+                        </div>
+
+                        <!-- Key Batch Stats Grid -->
+                        <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-800/80 light:border-slate-300/80">
+                            <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-800/60 light:bg-white light:border-slate-200">
+                                <div id="statTotalStudents" class="text-2xl sm:text-3xl font-extrabold font-mono text-brand-cyan">60</div>
+                                <div class="text-xs text-slate-400 font-medium uppercase mt-1">Engineers Registered</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-800/60 light:bg-white light:border-slate-200">
+                                <div class="text-2xl sm:text-3xl font-extrabold font-mono text-brand-amber">18th</div>
+                                <div class="text-xs text-slate-400 font-medium uppercase mt-1">EEE Batch</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-900/50 border border-slate-800/60 light:bg-white light:border-slate-200">
+                                <div class="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-400">2007</div>
+                                <div class="text-xs text-slate-400 font-medium uppercase mt-1">MEC Founded</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Hero Right: Interactive Substation Monitor Widget -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative mx-auto max-w-md lg:max-w-none rounded-2xl glass-panel p-6 border border-brand-cyan/20 overflow-hidden shadow-2xl">
+                            
+                            <!-- Header Tag -->
+                            <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-800">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                                    <span class="ml-2 font-mono text-xs text-slate-400">GRID_NODE_EEE18.SYS</span>
+                                </div>
+                                <span class="text-xs font-mono text-brand-cyan animate-pulse">● LIVE SUBSTATION</span>
+                            </div>
+
+                            <!-- Substation Control & Transformer Visual Widget -->
+                            <div class="relative w-full rounded-xl bg-slate-950/90 p-4 border border-slate-800 space-y-4">
+                                <div class="flex items-center justify-between bg-slate-900/90 p-3 rounded-lg border border-slate-800">
+                                    <div class="flex items-center gap-2">
+                                        <span id="gridPulseDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                                        <span class="text-xs font-mono text-slate-200 font-bold">TRANSFORMER T-18</span>
+                                    </div>
+                                    <span id="gridStatusBadge" class="px-2.5 py-0.5 text-[10px] font-mono font-bold rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">OPERATIONAL</span>
+                                </div>
+
+                                <div class="relative h-44 rounded-lg bg-slate-900/90 border border-slate-800 flex items-center justify-center overflow-hidden">
+                                    <canvas id="transformerCanvas" class="w-full h-full"></canvas>
+                                    
+                                    <div id="trippedNotice" class="hidden absolute inset-0 bg-slate-950/90 backdrop-blur-xs flex flex-col items-center justify-center text-center p-4">
+                                        <i class="fa-solid fa-triangle-exclamation text-rose-500 text-3xl mb-1 animate-bounce"></i>
+                                        <p class="text-xs font-mono font-bold text-rose-400">BREAKER TRIPPED</p>
+                                        <p class="text-[10px] text-slate-400">Power flow interrupted manually</p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2 text-center">
+                                    <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">
+                                        <div class="text-[10px] font-mono text-slate-400">PRIMARY VOLTAGE</div>
+                                        <div id="gridVoltageText" class="text-base sm:text-lg font-mono font-bold text-brand-cyan">230.4 <span class="text-xs font-normal text-slate-400">kV</span></div>
+                                    </div>
+                                    <div class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">
+                                        <div class="text-[10px] font-mono text-slate-400">ACTIVE LOAD</div>
+                                        <div id="gridLoadText" class="text-base sm:text-lg font-mono font-bold text-brand-amber">48.6 <span class="text-xs font-normal text-slate-400">MW</span></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between pt-1 border-t border-slate-800/80">
+                                    <span class="text-xs font-mono text-slate-400">MAIN BREAKER CB-01:</span>
+                                    <button id="breakerToggleBtn" onclick="toggleMainBreaker()" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-xs font-mono font-bold hover:bg-emerald-500/30 transition-all flex items-center gap-1.5 cursor-pointer">
+                                        <i class="fa-solid fa-power-off text-xs"></i> <span id="breakerBtnText">CLOSED (ON)</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 flex items-center justify-between text-xs font-mono text-slate-400">
+                                <span class="flex items-center gap-1.5">
+                                    <i class="fa-solid fa-microchip text-brand-cyan"></i> Circuit Monitor Active
+                                </span>
+                                <span class="text-brand-amber">Efficiency: 98.9%</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Marquee Banner for EEE Specialties -->
+        <div class="border-y border-slate-800 bg-slate-950/80 py-3.5 overflow-hidden light:bg-slate-200/80 light:border-slate-300">
+            <div class="animate-marquee whitespace-nowrap flex gap-8 items-center text-xs sm:text-sm font-mono tracking-wider font-semibold text-slate-400">
+                <span class="flex items-center gap-2"><i class="fa-solid fa-bolt text-brand-amber"></i> POWER SYSTEMS & HIGH VOLTAGE</span>
+                <span>•</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-microchip text-brand-cyan"></i> VLSI & MICROELECTRONICS</span>
+                <span>•</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-wave-square text-emerald-400"></i> DIGITAL SIGNAL PROCESSING</span>
+                <span>•</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-gear text-indigo-400"></i> CONTROL SYSTEMS & ROBOTICS</span>
+                <span>•</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-solar-panel text-brand-amber"></i> RENEWABLE ENERGY & SMART GRID</span>
+                <span>•</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-wifi text-sky-400"></i> TELECOMMUNICATION & NETWORKS</span>
+                <span>•</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-bolt text-brand-amber"></i> POWER SYSTEMS & HIGH VOLTAGE</span>
+                <span>•</span>
+                <span class="flex items-center gap-2"><i class="fa-solid fa-microchip text-brand-cyan"></i> VLSI & MICROELECTRONICS</span>
+            </div>
+        </div>
+
+        <!-- Student Directory Section -->
+        <section id="members" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-xs font-mono text-brand-cyan mb-2">
+                            <i class="fa-solid fa-users"></i>
+                            <span>STUDENT DIRECTORY</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white light:text-slate-900 flex items-center gap-3">
+                            <span>Engineers of <span class="text-brand-cyan">EEE-18</span></span>
+                        </h2>
+                        <p class="text-slate-400 mt-2 text-sm sm:text-base max-w-xl">
+                            Discover member details, blood groups, social contact links, and student profile info.
+                        </p>
+                    </div>
+
+                    <!-- Search & Filter Controls -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="relative min-w-[220px]">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+                            <input type="text" id="memberSearch" placeholder="Search by name, roll, or hometown..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-200 text-sm focus:outline-none focus:border-brand-cyan light:bg-white light:border-slate-300 light:text-slate-800 transition-all">
+                        </div>
+
+                        <select id="bloodFilter" class="px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-300 text-sm focus:outline-none focus:border-brand-cyan light:bg-white light:border-slate-300 light:text-slate-800">
+                            <option value="ALL">All Blood Groups</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+
+                        <button onclick="openUniversalSubmitModal('student')" class="px-4 py-2.5 rounded-xl bg-brand-cyan text-slate-950 font-bold text-xs font-mono hover:bg-cyan-300 transition-all flex items-center gap-1.5 shadow-md">
+                            <i class="fa-solid fa-plus text-sm"></i>
+                            <span>Add / Edit Student</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Members Grid Container -->
+                <div id="membersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Dynamic Student Cards Rendered via JS -->
+                </div>
+
+                <!-- Empty Search State -->
+                <div id="noResults" class="hidden text-center py-16 glass-panel rounded-2xl">
+                    <i class="fa-solid fa-user-slash text-4xl text-slate-600 mb-3"></i>
+                    <h3 class="text-lg font-bold text-slate-300">No Student Found</h3>
+                    <p class="text-sm text-slate-500">Try searching with a different name, roll number, or blood group.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Notice Board Section -->
+        <section id="notices" class="py-20 border-y border-slate-800/80 light:border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-xs font-mono text-brand-amber mb-2">
+                            <i class="fa-solid fa-bullhorn"></i>
+                            <span>BATCH ANNOUNCEMENTS</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white light:text-slate-900">
+                            Notice <span class="text-brand-amber">Board</span>
+                        </h2>
+                        <p class="text-slate-400 mt-2 text-sm">Stay updated with academic routines, lab schedules, and official batch news.</p>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <button onclick="openUniversalSubmitModal('notice')" class="px-4 py-2 rounded-xl bg-slate-800 border border-slate-700 hover:border-brand-amber text-slate-200 font-mono text-xs font-semibold flex items-center gap-2 transition-all">
+                            <i class="fa-solid fa-plus text-brand-amber"></i> Post New Notice
+                        </button>
+                        <span class="px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono">
+                            ● Active
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Notice Filter Tabs -->
+                <div class="flex flex-wrap items-center gap-2 mb-6">
+                    <button onclick="filterNotices('ALL')" class="notice-tab-btn active px-3.5 py-1.5 rounded-lg bg-brand-amber/20 text-brand-amber border border-brand-amber/40 text-xs font-mono font-bold">ALL NOTICES</button>
+                    <button onclick="filterNotices('ACADEMIC')" class="notice-tab-btn px-3.5 py-1.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 text-xs font-mono hover:text-white">ACADEMIC</button>
+                    <button onclick="filterNotices('EVENT')" class="notice-tab-btn px-3.5 py-1.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 text-xs font-mono hover:text-white">EVENTS</button>
+                    <button onclick="filterNotices('PROJECT')" class="notice-tab-btn px-3.5 py-1.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 text-xs font-mono hover:text-white">PROJECTS & THESIS</button>
+                </div>
+
+                <!-- Notice Cards Grid -->
+                <div id="noticeGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Dynamic Notices Rendered Here -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Photo Gallery Section -->
+        <section id="gallery" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-xs font-mono text-brand-cyan mb-2">
+                            <i class="fa-regular fa-image"></i>
+                            <span>CAMPUS MEMORIES</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white light:text-slate-900">
+                            Snapshots of <span class="text-brand-cyan">EEE-18</span>
+                        </h2>
+                        <p class="text-slate-400 mt-2 text-sm max-w-xl">
+                            From lab practicals to campus festivals and industrial tour memories.
+                        </p>
+                    </div>
+
+                    <button onclick="openUniversalSubmitModal('photo')" class="px-5 py-3 rounded-xl bg-gradient-to-r from-brand-blue to-cyan-500 text-white font-semibold text-xs font-mono hover:brightness-110 shadow-lg shadow-brand-blue/20 transition-all flex items-center gap-2 shrink-0">
+                        <i class="fa-solid fa-cloud-arrow-up text-sm"></i>
+                        <span>+ Add Photo to Gallery</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic Gallery Grid Container -->
+                <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    <!-- Javascript will populate gallery cards dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive EEE Waveform Scope Playground -->
+        <section id="playground" class="py-20 bg-slate-950/80 border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="glass-panel rounded-3xl p-6 sm:p-10 border border-brand-cyan/20">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        
+                        <div class="lg:col-span-5 space-y-4">
+                            <div class="inline-flex items-center gap-2 text-xs font-mono text-brand-cyan">
+                                <i class="fa-solid fa-wave-square"></i>
+                                <span>INTERACTIVE EEE SCOPE</span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+                                Signal Generator & Oscilloscope
+                            </h2>
+                            <p class="text-sm text-slate-400">
+                                Adjust frequency and voltage amplitude controls to simulate AC waveforms in real-time.
+                            </p>
+
+                            <!-- Scope Controls -->
+                            <div class="space-y-4 pt-4">
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono text-slate-300 mb-1">
+                                        <span>FREQUENCY (Hz): <span id="freqVal" class="text-brand-cyan font-bold">50</span> Hz</span>
+                                    </div>
+                                    <input type="range" id="freqSlider" min="10" max="150" value="50" class="w-full accent-brand-cyan bg-slate-800 rounded-lg cursor-pointer">
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono text-slate-300 mb-1">
+                                        <span>AMPLITUDE (V): <span id="ampVal" class="text-brand-amber font-bold">40</span> V</span>
+                                    </div>
+                                    <input type="range" id="ampSlider" min="10" max="80" value="40" class="w-full accent-brand-amber bg-slate-800 rounded-lg cursor-pointer">
+                                </div>
+
+                                <div class="flex gap-3 pt-2">
+                                    <button id="waveTypeSine" class="px-3.5 py-1.5 rounded-lg bg-brand-cyan/20 text-brand-cyan border border-brand-cyan/40 text-xs font-mono font-bold">Sine Wave</button>
+                                    <button id="waveTypeSquare" class="px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-400 border border-slate-700 text-xs font-mono">Square Wave</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Scope Display Canvas -->
+                        <div class="lg:col-span-7 bg-slate-950 rounded-2xl p-4 border border-slate-800 relative shadow-inner">
+                            <div class="flex justify-between text-xs font-mono text-slate-500 mb-2">
+                                <span>CH1: 10V/DIV</span>
+                                <span>TIME: 2ms/DIV</span>
+                                <span class="text-emerald-400">● TRIGGERED</span>
+                            </div>
+                            <canvas id="scopeCanvas" class="w-full h-60 rounded-xl bg-slate-900/90 border border-slate-800"></canvas>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-brand-dark border-t border-slate-800/80 py-12 mt-auto light:bg-white light:border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                    
+                    <div class="md:col-span-2 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-brand-blue/20 border border-brand-cyan/40 flex items-center justify-center text-brand-cyan font-bold font-mono">
+                                EEE
+                            </div>
+                            <span class="font-bold text-xl text-white light:text-slate-900">MEC EEE '18</span>
+                        </div>
+                        <p class="text-sm text-slate-400 max-w-sm light:text-slate-600">
+                            Official web portal for Department of Electrical & Electronic Engineering, Batch 18 at Mymensingh Engineering College, Mymensingh-2200, Bangladesh.
+                        </p>
+                        <div class="flex items-center gap-3 text-slate-400">
+                            <a href="https://facebook.com" target="_blank" class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center hover:text-brand-cyan hover:bg-slate-700 transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://linkedin.com" target="_blank" class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center hover:text-brand-cyan hover:bg-slate-700 transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="https://github.com" target="_blank" class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center hover:text-brand-cyan hover:bg-slate-700 transition-all"><i class="fa-brands fa-github"></i></a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-white text-sm mb-4 light:text-slate-900">Quick Navigation</h4>
+                        <ul class="space-y-2 text-sm text-slate-400 light:text-slate-600">
+                            <li><a href="#home" class="hover:text-brand-cyan">Home Portal</a></li>
+                            <li><a href="#members" class="hover:text-brand-cyan">Student Directory</a></li>
+                            <li><a href="#notices" class="hover:text-brand-cyan">Batch Noticeboard</a></li>
+                            <li><a href="#gallery" class="hover:text-brand-cyan">Campus Gallery</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-white text-sm mb-4 light:text-slate-900">College Address</h4>
+                        <p class="text-sm text-slate-400 leading-relaxed light:text-slate-600">
+                            Mymensingh Engineering College<br/>
+                            Khagdahar, Mymensingh-2200<br/>
+                            Affiliated with University of Dhaka
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 light:border-slate-200">
+                    <p>© 2026 MEC EEE Batch '18. All rights reserved.</p>
+                    <p class="mt-2 sm:mt-0 font-mono">Designed & Developed with <i class="fa-solid fa-heart text-red-500"></i> by EEE-18 Engineers</p>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- MODAL 1: Universal Submit / Student Info Modal -->
+    <div id="universalSubmitModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 relative shadow-2xl max-h-[92vh] overflow-y-auto">
+            <button onclick="closeModal('universalSubmitModal')" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <!-- Navigation Switch Tabs in Modal -->
+            <div class="flex items-center gap-2 border-b border-slate-800 pb-3 mb-5">
+                <button id="modalTabStudent" onclick="switchModalTab('student')" class="px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-brand-cyan/20 text-brand-cyan border border-brand-cyan/40">
+                    <i class="fa-solid fa-user-gear mr-1"></i> Student Info
+                </button>
+                <button id="modalTabNotice" onclick="switchModalTab('notice')" class="px-3.5 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-white border border-transparent">
+                    <i class="fa-solid fa-bullhorn mr-1"></i> Submit Notice
+                </button>
+                <button id="modalTabPhoto" onclick="switchModalTab('photo')" class="px-3.5 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-white border border-transparent">
+                    <i class="fa-solid fa-image mr-1"></i> Submit Photo
+                </button>
+            </div>
+
+            <!-- TAB 1: Detailed Student Profile Submission Form -->
+            <form id="studentFormSection" onsubmit="saveStudentProfile(event)" class="space-y-4">
+                <div>
+                    <h3 id="studentFormTitle" class="text-lg font-bold text-white">Student Info Submission</h3>
+                    <p class="text-xs text-slate-400">Fill in your complete student information to register or update your card in the batch directory.</p>
+                </div>
+
+                <input type="hidden" id="editOriginalRoll">
+
+                <div>
+                    <label class="block text-xs font-mono text-slate-300 mb-1">Full Name *</label>
+                    <input type="text" id="stdName" required placeholder="e.g. Tanvir Ahmed" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-cyan">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1">Roll Number *</label>
+                        <input type="text" id="stdRoll" required placeholder="18030xx" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-cyan font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1">Blood Group *</label>
+                        <select id="stdBlood" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-cyan">
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1">Phone Number</label>
+                        <input type="tel" id="stdPhone" placeholder="017xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-cyan">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1">Email Address</label>
+                        <input type="email" id="stdEmail" placeholder="student@eee.mec.ac.bd" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-cyan">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono text-slate-300 mb-1">Profile Photo (Upload File or Image URL)</label>
+                    <div class="space-y-2">
+                        <input type="file" id="stdPhotoFile" accept="image/*" class="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-blue/30 file:text-brand-cyan rounded-xl border border-slate-800 bg-slate-950 p-1">
+                        <input type="url" id="stdPhotoUrl" placeholder="https://... (or leave empty for dynamic bot avatar)" class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-brand-cyan">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1">Facebook Profile Link</label>
+                        <input type="url" id="stdFacebook" placeholder="https://facebook.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-brand-cyan">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1">LinkedIn Profile Link</label>
+                        <input type="url" id="stdLinkedin" placeholder="https://linkedin.com/in/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-brand-cyan">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1">Hometown / Address</label>
+                        <input type="text" id="stdHometown" placeholder="e.g. Mymensingh, Dhaka" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-cyan">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1">Hall / Residence</label>
+                        <input type="text" id="stdHall" placeholder="e.g. Liberation War Hall" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-cyan">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono text-slate-300 mb-1">Bio / Tech Interests</label>
+                    <textarea id="stdBio" rows="2" placeholder="e.g. Interested in Power System Protection & Microcontrollers..." class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-white focus:outline-none focus:border-brand-cyan"></textarea>
+                </div>
+
+                <div id="studentFormAlert" class="hidden text-xs text-emerald-400 font-mono text-center">
+                    ✓ Profile saved successfully into live directory!
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-brand-cyan text-slate-950 font-bold hover:bg-cyan-300 transition-all text-sm">
+                    Submit Profile Info
+                </button>
+            </form>
+
+            <!-- TAB 2: Post Notice Form -->
+            <form id="noticeFormSection" onsubmit="handleNoticeSubmit(event)" class="hidden space-y-4">
+                <div>
+                    <h3 class="text-lg font-bold text-white">Post New Batch Notice</h3>
+                    <p class="text-xs text-slate-400">Post an official announcement or update to the batch noticeboard.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono text-slate-300 mb-1">Notice Title *</label>
+                    <input type="text" id="noticeTitleInput" required placeholder="e.g. Power System Lab Exam Date" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-amber">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1">Category</label>
+                        <select id="noticeCategoryInput" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-amber">
+                            <option value="ACADEMIC">ACADEMIC</option>
+                            <option value="EVENT">EVENT</option>
+                            <option value="PROJECT">PROJECT</option>
+                            <option value="GENERAL">GENERAL</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-slate-300 mb-1">Posted By</label>
+                        <input type="text" id="noticeAuthorInput" placeholder="e.g. Class Representative / Admin" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-amber">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono text-slate-300 mb-1">Notice Content *</label>
+                    <textarea id="noticeBodyInput" rows="4" required placeholder="Write the complete notice details here..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-amber"></textarea>
+                </div>
+
+                <div id="noticeAlert" class="hidden text-xs text-emerald-400 font-mono text-center">
+                    ✓ Notice posted onto Noticeboard!
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-brand-amber text-slate-950 font-bold hover:bg-amber-300 transition-all text-sm">
+                    Post Notice
+                </button>
+            </form>
+
+            <!-- TAB 3: Upload Photo Form -->
+            <form id="photoFormSection" onsubmit="handleAddPhotoSubmit(event)" class="hidden space-y-4">
+                <div>
+                    <h3 class="text-lg font-bold text-white">Add Photo to Gallery</h3>
+                    <p class="text-xs text-slate-400">Share campus, tour, or lab photos with the EEE-18 batch gallery.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono text-slate-300 mb-1">Photo Title / Caption *</label>
+                    <input type="text" id="photoTitleInput" required placeholder="e.g. High Voltage Lab Experiment" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-cyan">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono text-slate-300 mb-1">Category / Tag</label>
+                    <select id="photoTagInput" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-cyan">
+                        <option value="LAB MEMORIES">LAB MEMORIES</option>
+                        <option value="CAMPUS VIBES">CAMPUS VIBES</option>
+                        <option value="EXHIBITION">EXHIBITION</option>
+                        <option value="CULTURAL">CULTURAL</option>
+                        <option value="GROUP STUDY">GROUP STUDY</option>
+                        <option value="TOUR & TRIP">TOUR & TRIP</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono text-slate-300 mb-1">Upload Photo File</label>
+                    <input type="file" id="photoFileInput" accept="image/*" class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand-blue/30 file:text-brand-cyan cursor-pointer rounded-xl border border-slate-800 bg-slate-950 p-1.5">
+                </div>
+
+                <div class="flex items-center gap-2 text-slate-500 my-1">
+                    <div class="h-px bg-slate-800 flex-1"></div>
+                    <span class="text-[10px] uppercase font-mono">OR</span>
+                    <div class="h-px bg-slate-800 flex-1"></div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono text-slate-300 mb-1">Image URL</label>
+                    <input type="url" id="photoUrlInput" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-cyan">
+                </div>
+
+                <div id="photoAlert" class="hidden text-xs text-rose-400 font-mono text-center">
+                    Please upload an image file or provide a valid web URL!
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-blue to-cyan-500 text-white font-bold hover:brightness-110 transition-all text-sm">
+                    Upload to Gallery
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- MODAL 2: Expanded Student Profile View Modal -->
+    <div id="studentProfileModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 relative shadow-2xl overflow-hidden">
+            <button onclick="closeModal('studentProfileModal')" class="absolute top-4 right-4 text-slate-400 hover:text-white z-10">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <div class="relative text-center pb-4 border-b border-slate-800">
+                <div class="relative w-24 h-24 mx-auto rounded-2xl bg-slate-950 border-2 border-brand-cyan p-1 shadow-lg shadow-brand-cyan/20">
+                    <img id="viewStdAvatar" src="" class="w-full h-full object-cover rounded-xl" onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=student'">
+                    <span id="viewStdBlood" class="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-md bg-rose-600 text-white font-mono font-bold text-xs shadow">
+                        A+
+                    </span>
+                </div>
+
+                <h3 id="viewStdName" class="text-xl font-extrabold text-white mt-3">Student Name</h3>
+                <div class="inline-block px-3 py-1 mt-1 rounded-full bg-brand-cyan/10 border border-brand-cyan/30 font-mono text-xs text-brand-cyan font-bold">
+                    ROLL: <span id="viewStdRoll">1803001</span>
+                </div>
+            </div>
+
+            <!-- Detailed Grid Info -->
+            <div class="space-y-3 py-4 text-xs font-mono">
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <span class="text-slate-400 flex items-center gap-2"><i class="fa-solid fa-phone text-emerald-400"></i> Phone:</span>
+                    <span id="viewStdPhone" class="text-slate-200 font-bold">Not provided</span>
+                </div>
+
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <span class="text-slate-400 flex items-center gap-2"><i class="fa-solid fa-envelope text-brand-cyan"></i> Email:</span>
+                    <span id="viewStdEmail" class="text-slate-200 font-bold truncate max-w-[200px]">Not provided</span>
+                </div>
+
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <span class="text-slate-400 flex items-center gap-2"><i class="fa-solid fa-location-dot text-rose-400"></i> Hometown:</span>
+                    <span id="viewStdHometown" class="text-slate-200 font-bold">Not provided</span>
+                </div>
+
+                <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/70 border border-slate-800">
+                    <span class="text-slate-400 flex items-center gap-2"><i class="fa-solid fa-building-columns text-brand-amber"></i> Hall / Residence:</span>
+                    <span id="viewStdHall" class="text-slate-200 font-bold">Not provided</span>
+                </div>
+
+                <div class="p-3 rounded-xl bg-slate-950/70 border border-slate-800 space-y-1">
+                    <span class="text-slate-400 flex items-center gap-2"><i class="fa-solid fa-lightbulb text-indigo-400"></i> Bio & Interests:</span>
+                    <p id="viewStdBio" class="text-slate-300 text-xs font-sans leading-relaxed">No bio details added yet.</p>
+                </div>
+            </div>
+
+            <!-- Social Links & Action Buttons -->
+            <div class="pt-3 border-t border-slate-800 flex items-center gap-3">
+                <a id="viewStdFb" href="#" target="_blank" class="flex-1 py-2.5 rounded-xl bg-blue-600/20 text-blue-400 hover:bg-blue-600 hover:text-white transition-all text-center font-mono text-xs font-bold flex items-center justify-center gap-1.5">
+                    <i class="fa-brands fa-facebook"></i> Facebook
+                </a>
+                <a id="viewStdLn" href="#" target="_blank" class="flex-1 py-2.5 rounded-xl bg-sky-600/20 text-sky-400 hover:bg-sky-600 hover:text-white transition-all text-center font-mono text-xs font-bold flex items-center justify-center gap-1.5">
+                    <i class="fa-brands fa-linkedin"></i> LinkedIn
+                </a>
+                <button id="viewStdEditBtn" onclick="" class="p-2.5 rounded-xl bg-slate-800 text-brand-cyan hover:bg-slate-700 transition-all" title="Edit Profile">
+                    <i class="fa-solid fa-pen-to-square text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Notice Detail Modal -->
+    <div id="noticeModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 relative shadow-2xl">
+            <button onclick="closeModal('noticeModal')" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <span id="noticeModalTag" class="px-2.5 py-1 rounded bg-brand-blue/20 text-brand-cyan font-mono text-xs font-bold">OFFICIAL NOTICE</span>
+            <h3 id="noticeModalTitle" class="text-xl font-bold text-white mt-3 mb-2">Notice Title</h3>
+            <p id="noticeModalAuthor" class="text-xs text-slate-500 font-mono mb-4">Posted by Admin</p>
+            <p id="noticeModalBody" class="text-sm text-slate-300 leading-relaxed mb-6 whitespace-pre-line">Notice body goes here...</p>
+
+            <button onclick="closeModal('noticeModal')" class="w-full py-2.5 rounded-xl bg-slate-800 text-slate-300 font-semibold hover:bg-slate-700">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 4: Image Lightbox Modal -->
+    <div id="imageModal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeModal('imageModal')">
+        <div class="max-w-4xl w-full relative" onclick="event.stopPropagation()">
+            <button onclick="closeModal('imageModal')" class="absolute -top-10 right-0 text-white text-2xl hover:text-brand-cyan">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="imageModalSrc" src="" class="w-full max-h-[80vh] object-contain rounded-2xl border border-slate-700">
+            <p id="imageModalCaption" class="text-center text-sm font-mono text-slate-300 mt-3"></p>
+        </div>
+    </div>
+
+    <!-- MODAL 5: Custom Logo Modal -->
+    <div id="logoModal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 relative shadow-2xl">
+            <button onclick="closeModal('logoModal')" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <h3 class="text-xl font-bold text-white mb-1">Update Batch Logo</h3>
+            <p class="text-xs text-slate-400 mb-4">Upload a custom image logo or provide an image URL.</p>
+            <form onsubmit="handleLogoSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-mono text-slate-300 mb-1">Upload File</label>
+                    <input type="file" id="logoFileInput" accept="image/*" class="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand-blue/30 file:text-brand-cyan cursor-pointer rounded-xl border border-slate-800 bg-slate-950 p-1.5">
+                </div>
+                <div class="flex items-center gap-2 text-slate-500 my-1">
+                    <div class="h-px bg-slate-800 flex-1"></div>
+                    <span class="text-[10px] uppercase font-mono">OR</span>
+                    <div class="h-px bg-slate-800 flex-1"></div>
+                </div>
+                <div>
+                    <label class="block text-xs font-mono text-slate-300 mb-1">Image URL</label>
+                    <input type="url" id="logoUrlInput" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white focus:outline-none focus:border-brand-cyan">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-cyan text-slate-950 font-bold hover:bg-cyan-300 transition-all text-sm">Update Logo</button>
+                <button type="button" onclick="resetLogo()" class="w-full py-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white font-medium text-xs mt-1">Reset to Default Logo</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC & STATE MANAGEMENT -->
+    <script>
+        // Modal helpers
+        function openModal(id) {
+            const m = document.getElementById(id);
+            if (m) m.classList.remove('hidden');
+        }
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            if (m) m.classList.add('hidden');
+        }
+
+        function openUniversalSubmitModal(tab = 'student') {
+            switchModalTab(tab);
+            openModal('universalSubmitModal');
+        }
+
+        function switchModalTab(tab) {
+            const sForm = document.getElementById('studentFormSection');
+            const nForm = document.getElementById('noticeFormSection');
+            const pForm = document.getElementById('photoFormSection');
+
+            const tStudent = document.getElementById('modalTabStudent');
+            const tNotice = document.getElementById('modalTabNotice');
+            const tPhoto = document.getElementById('modalTabPhoto');
+
+            sForm.classList.add('hidden');
+            nForm.classList.add('hidden');
+            pForm.classList.add('hidden');
+
+            tStudent.className = "px-3.5 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-white border border-transparent";
+            tNotice.className = "px-3.5 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-white border border-transparent";
+            tPhoto.className = "px-3.5 py-1.5 rounded-lg text-xs font-mono text-slate-400 hover:text-white border border-transparent";
+
+            if (tab === 'student') {
+                sForm.classList.remove('hidden');
+                tStudent.className = "px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-brand-cyan/20 text-brand-cyan border border-brand-cyan/40";
+            } else if (tab === 'notice') {
+                nForm.classList.remove('hidden');
+                tNotice.className = "px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-brand-amber/20 text-brand-amber border border-brand-amber/40";
+            } else if (tab === 'photo') {
+                pForm.classList.remove('hidden');
+                tPhoto.className = "px-3.5 py-1.5 rounded-lg text-xs font-mono font-bold bg-brand-cyan/20 text-brand-cyan border border-brand-cyan/40";
+            }
+        }
+
+        // Custom Logo Handler
+        function handleLogoSubmit(e) {
+            e.preventDefault();
+            const fileInput = document.getElementById('logoFileInput');
+            const urlInput = document.getElementById('logoUrlInput').value.trim();
+            const defaultSvg = document.getElementById('defaultLogoSvg');
+            const customImg = document.getElementById('customLogoImg');
+
+            const setLogoSrc = (src) => {
+                customImg.src = src;
+                customImg.classList.remove('hidden');
+                defaultSvg.classList.add('hidden');
+                localStorage.setItem('mec_eee18_custom_logo', src);
+                closeModal('logoModal');
+            };
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (evt) => setLogoSrc(evt.target.result);
+                reader.readAsDataURL(fileInput.files[0]);
+            } else if (urlInput) {
+                setLogoSrc(urlInput);
+            }
+        }
+
+        function resetLogo() {
+            document.getElementById('customLogoImg').classList.add('hidden');
+            document.getElementById('defaultLogoSvg').classList.remove('hidden');
+            localStorage.removeItem('mec_eee18_custom_logo');
+            closeModal('logoModal');
+        }
+
+        const savedLogo = localStorage.getItem('mec_eee18_custom_logo');
+        if (savedLogo) {
+            document.getElementById('customLogoImg').src = savedLogo;
+            document.getElementById('customLogoImg').classList.remove('hidden');
+            document.getElementById('defaultLogoSvg').classList.add('hidden');
+        }
+
+        // Theme Switcher
+        const themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+            });
+        }
+
+        // Mobile Nav Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // 1. FULL PAGE ANIMATED BACKGROUND CANVAS
+        const initFullSiteBgCanvas = () => {
+            const canvas = document.getElementById('fullSiteBgCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const resize = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            };
+            resize();
+            window.addEventListener('resize', resize);
+
+            // Floating Circuit Nodes
+            const nodeCount = 45;
+            const nodes = Array.from({ length: nodeCount }, () => ({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                vx: (Math.random() - 0.5) * 0.9,
+                vy: (Math.random() - 0.5) * 0.9,
+                radius: Math.random() * 2 + 1.5,
+                pulse: Math.random() * Math.PI
+            }));
+
+            const animate = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                nodes.forEach((n, i) => {
+                    n.x += n.vx;
+                    n.y += n.vy;
+                    n.pulse += 0.03;
+
+                    if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+                    if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+
+                    // Draw Node
+                    const glowRadius = n.radius + Math.sin(n.pulse) * 1.5;
+                    ctx.beginPath();
+                    ctx.arc(n.x, n.y, Math.max(1, glowRadius), 0, Math.PI * 2);
+                    ctx.fillStyle = '#00F2FE';
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = '#00F2FE';
+                    ctx.fill();
+
+                    // Connect circuit lines
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const n2 = nodes[j];
+                        const dist = Math.hypot(n.x - n2.x, n.y - n2.y);
+                        if (dist < 150) {
+                            ctx.beginPath();
+                            ctx.moveTo(n.x, n.y);
+                            ctx.lineTo(n2.x, n2.y);
+                            const alpha = (1 - dist / 150) * 0.35;
+                            ctx.strokeStyle = `rgba(0, 242, 254, ${alpha})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                });
+
+                requestAnimationFrame(animate);
+            };
+            animate();
+        };
+
+        // 2. HERO TRANSFORMER SUBSTATION CANVAS
+        let isBreakerOn = true;
+        function toggleMainBreaker() {
+            isBreakerOn = !isBreakerOn;
+            const statusBadge = document.getElementById('gridStatusBadge');
+            const pulseDot = document.getElementById('gridPulseDot');
+            const btnText = document.getElementById('breakerBtnText');
+            const btn = document.getElementById('breakerToggleBtn');
+            const trippedNotice = document.getElementById('trippedNotice');
+            const voltageText = document.getElementById('gridVoltageText');
+            const loadText = document.getElementById('gridLoadText');
+
+            if (isBreakerOn) {
+                statusBadge.textContent = "OPERATIONAL";
+                statusBadge.className = "px-2.5 py-0.5 text-[10px] font-mono font-bold rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
+                pulseDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping";
+                btnText.textContent = "CLOSED (ON)";
+                btn.className = "px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-xs font-mono font-bold hover:bg-emerald-500/30 transition-all flex items-center gap-1.5 cursor-pointer";
+                trippedNotice.classList.add('hidden');
+                voltageText.innerHTML = `230.4 <span class="text-xs font-normal text-slate-400">kV</span>`;
+                loadText.innerHTML = `48.6 <span class="text-xs font-normal text-slate-400">MW</span>`;
+            } else {
+                statusBadge.textContent = "OFFLINE";
+                statusBadge.className = "px-2.5 py-0.5 text-[10px] font-mono font-bold rounded bg-rose-500/20 text-rose-400 border border-rose-500/30";
+                pulseDot.className = "w-2.5 h-2.5 rounded-full bg-rose-500";
+                btnText.textContent = "TRIPPED (OFF)";
+                btn.className = "px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-400 border border-rose-500/40 text-xs font-mono font-bold hover:bg-rose-500/30 transition-all flex items-center gap-1.5 cursor-pointer";
+                trippedNotice.classList.remove('hidden');
+                voltageText.innerHTML = `0.00 <span class="text-xs font-normal text-slate-400">kV</span>`;
+                loadText.innerHTML = `0.00 <span class="text-xs font-normal text-slate-400">MW</span>`;
+            }
+        }
+
+        const initTransformerCanvas = () => {
+            const canvas = document.getElementById('transformerCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let phase = 0;
+
+            const draw = () => {
+                canvas.width = canvas.parentElement.clientWidth;
+                canvas.height = canvas.parentElement.clientHeight;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                const cx = canvas.width / 2;
+                const cy = canvas.height / 2;
+
+                ctx.strokeStyle = '#1E293B';
+                ctx.lineWidth = 12;
+                ctx.strokeRect(cx - 70, cy - 45, 140, 90);
+
+                if (isBreakerOn) {
+                    ctx.strokeStyle = 'rgba(0, 242, 254, 0.6)';
+                    ctx.lineWidth = 2;
+                    ctx.setLineDash([8, 8]);
+                    ctx.lineDashOffset = -phase * 20;
+                    ctx.strokeRect(cx - 70, cy - 45, 140, 90);
+                    ctx.setLineDash([]);
+
+                    ctx.fillStyle = '#00F2FE';
+                    for (let y = cy - 35; y <= cy + 35; y += 12) {
+                        ctx.beginPath(); ctx.ellipse(cx - 70, y, 16, 5, 0, 0, Math.PI * 2); ctx.fill();
+                    }
+                    ctx.fillStyle = '#FFB800';
+                    for (let y = cy - 35; y <= cy + 35; y += 12) {
+                        ctx.beginPath(); ctx.ellipse(cx + 70, y, 16, 5, 0, 0, Math.PI * 2); ctx.fill();
+                    }
+                } else {
+                    ctx.fillStyle = '#475569';
+                    for (let y = cy - 35; y <= cy + 35; y += 12) {
+                        ctx.beginPath(); ctx.ellipse(cx - 70, y, 16, 5, 0, 0, Math.PI * 2); ctx.fill();
+                        ctx.beginPath(); ctx.ellipse(cx + 70, y, 16, 5, 0, 0, Math.PI * 2); ctx.fill();
+                    }
+                }
+
+                phase += 0.03;
+                requestAnimationFrame(draw);
+            };
+            draw();
+        };
+
+        // 3. OSCILLOSCOPE SCOPE CANVAS
+        const initScopeCanvas = () => {
+            const canvas = document.getElementById('scopeCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const freqSlider = document.getElementById('freqSlider');
+            const ampSlider = document.getElementById('ampSlider');
+            const freqVal = document.getElementById('freqVal');
+            const ampVal = document.getElementById('ampVal');
+            const sineBtn = document.getElementById('waveTypeSine');
+            const squareBtn = document.getElementById('waveTypeSquare');
+
+            let waveType = 'sine';
+            let phase = 0;
+
+            if (freqSlider) freqSlider.oninput = (e) => { if (freqVal) freqVal.textContent = e.target.value; };
+            if (ampSlider) ampSlider.oninput = (e) => { if (ampVal) ampVal.textContent = e.target.value; };
+
+            if (sineBtn && squareBtn) {
+                sineBtn.onclick = () => {
+                    waveType = 'sine';
+                    sineBtn.className = "px-3.5 py-1.5 rounded-lg bg-brand-cyan/20 text-brand-cyan border border-brand-cyan/40 text-xs font-mono font-bold";
+                    squareBtn.className = "px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-400 border border-slate-700 text-xs font-mono";
+                };
+                squareBtn.onclick = () => {
+                    waveType = 'square';
+                    squareBtn.className = "px-3.5 py-1.5 rounded-lg bg-brand-amber/20 text-brand-amber border border-brand-amber/40 text-xs font-mono font-bold";
+                    sineBtn.className = "px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-400 border border-slate-700 text-xs font-mono";
+                };
+            }
+
+            const draw = () => {
+                canvas.width = canvas.parentElement.clientWidth;
+                canvas.height = canvas.parentElement.clientHeight;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Scope Grid
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+                ctx.lineWidth = 1;
+                for (let x = 0; x < canvas.width; x += 25) {
+                    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+                }
+                for (let y = 0; y < canvas.height; y += 25) {
+                    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+                }
+
+                const freq = freqSlider ? parseFloat(freqSlider.value) : 50;
+                const amp = ampSlider ? parseFloat(ampSlider.value) : 40;
+                const centerY = canvas.height / 2;
+
+                ctx.beginPath();
+                ctx.strokeStyle = waveType === 'sine' ? '#00F2FE' : '#FFB800';
+                ctx.lineWidth = 2.5;
+
+                for (let x = 0; x < canvas.width; x++) {
+                    const t = (x / canvas.width) * (freq / 10) + phase;
+                    let y = waveType === 'sine' 
+                        ? centerY - Math.sin(t * Math.PI * 2) * amp 
+                        : centerY - (Math.sin(t * Math.PI * 2) >= 0 ? amp : -amp);
+                    
+                    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                phase += 0.02;
+                requestAnimationFrame(draw);
+            };
+            draw();
+        };
+
+        // 4. STUDENT DIRECTORY STATE & FUNCTIONS
+        function generateDefaultMembers() {
+            const names = [
+                { name: "Tanvir Ahmed", roll: "1803001", blood: "A+", phone: "01711223344", town: "Mymensingh", hall: "Liberation War Hall", bio: "Power Systems & Smart Grid Research" },
+                { name: "Sabbir Hossain", roll: "1803002", blood: "B+", phone: "01811223355", town: "Dhaka", hall: "Central Residence", bio: "Microcontrollers & Embedded C" },
+                { name: "Mahfuzur Rahman", roll: "1803003", blood: "O+", phone: "01911223366", town: "Chittagong", hall: "Liberation War Hall", bio: "VLSI Circuit Design & Cadence" },
+                { name: "Nafis Fuad", roll: "1803004", blood: "AB+", phone: "01511223377", town: "Sylhet", hall: "Main Hostel", bio: "Digital Signal Processing & MATLAB" },
+                { name: "Anika Chowdhury", roll: "1803005", blood: "A-", phone: "01611223388", town: "Rajshahi", hall: "Pritilata Hall", bio: "Renewable Energy & Solar Cells" },
+                { name: "Arafat Islam", roll: "1803006", blood: "O-", phone: "01311223399", town: "Gazipur", hall: "Liberation War Hall", bio: "Robotics & Automation Control" }
+            ];
+
+            const list = [];
+            for (let i = 1; i <= 60; i++) {
+                const rollNum = i < 10 ? `180300${i}` : `18030${i}`;
+                const preset = names.find(n => n.roll === rollNum);
+
+                if (preset) {
+                    list.push({
+                        roll: preset.roll,
+                        name: preset.name,
+                        blood: preset.blood,
+                        phone: preset.phone,
+                        email: `student${i}@eee.mec.ac.bd`,
+                        avatar: `https://api.dicebear.com/7.x/bottts/svg?seed=EEE18_${i}`,
+                        facebook: 'https://facebook.com',
+                        linkedin: 'https://linkedin.com',
+                        hometown: preset.town,
+                        hall: preset.hall,
+                        bio: preset.bio
+                    });
+                } else {
+                    const bloods = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+"];
+                    list.push({
+                        roll: rollNum,
+                        name: `Engineer ${i}`,
+                        blood: bloods[i % bloods.length],
+                        phone: `017000000${i < 10 ? '0' + i : i}`,
+                        email: `student${i}@eee.mec.ac.bd`,
+                        avatar: `https://api.dicebear.com/7.x/bottts/svg?seed=EEE18_${i}`,
+                        facebook: 'https://facebook.com',
+                        linkedin: 'https://linkedin.com',
+                        hometown: "Mymensingh",
+                        hall: "MEC Student Residence",
+                        bio: "Electrical & Electronic Engineering Student, Batch 18."
+                    });
+                }
+            }
+            return list;
+        }
+
+        let members = [];
+        const savedMembers = localStorage.getItem('mec_eee18_students');
+        if (savedMembers) {
+            try { members = JSON.parse(savedMembers); } catch (e) { members = generateDefaultMembers(); }
+        } else {
+            members = generateDefaultMembers();
+            localStorage.setItem('mec_eee18_students', JSON.stringify(members));
+        }
+
+        function saveMembersToStorage() {
+            localStorage.setItem('mec_eee18_students', JSON.stringify(members));
+            const totalElem = document.getElementById('statTotalStudents');
+            if (totalElem) totalElem.textContent = members.length;
+        }
+
+        // Render Student Cards
+        function renderMembers(data) {
+            const grid = document.getElementById('membersGrid');
+            const noRes = document.getElementById('noResults');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            if (data.length === 0) {
+                if (noRes) noRes.classList.remove('hidden');
+                return;
+            } else {
+                if (noRes) noRes.classList.add('hidden');
+            }
+
+            data.forEach(m => {
+                const card = document.createElement('div');
+                card.className = "p-5 rounded-2xl glass-panel border border-slate-800/80 hover:border-brand-cyan/60 transition-all duration-300 hover:-translate-y-1 group relative flex flex-col justify-between cursor-pointer";
+                card.onclick = () => viewStudentProfile(m.roll);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center gap-4">
+                            <div class="relative w-14 h-14 rounded-xl bg-slate-950 border border-slate-700 p-1 flex items-center justify-center shrink-0 group-hover:border-brand-cyan transition-colors">
+                                <img src="${m.avatar}" alt="${m.name}" class="w-full h-full object-cover rounded-lg" onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=${m.roll}'">
+                                <span class="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded bg-brand-cyan text-slate-950 font-mono font-bold text-[9px]">
+                                    ${m.blood || 'N/A'}
+                                </span>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <span class="text-[10px] font-mono font-bold text-brand-cyan bg-brand-cyan/10 px-2 py-0.5 rounded border border-brand-cyan/20">
+                                    ROLL ${m.roll}
+                                </span>
+                                <h3 class="font-bold text-white text-base truncate mt-1 group-hover:text-brand-cyan transition-colors light:text-slate-900">
+                                    ${m.name}
+                                </h3>
+                                <p class="text-xs text-slate-400 truncate mt-0.5 light:text-slate-500"><i class="fa-solid fa-location-dot text-[10px] text-rose-400 mr-1"></i>${m.hometown || 'MEC Campus'}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="mt-4 pt-3 border-t border-slate-800/60 flex items-center justify-between text-xs text-slate-400" onclick="event.stopPropagation()">
+                            <button onclick="viewStudentProfile('${m.roll}')" class="text-xs font-mono font-semibold text-brand-cyan hover:underline flex items-center gap-1">
+                                Details Profile <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                            </button>
+                            <div class="flex items-center gap-2">
+                                <a href="${m.facebook || '#'}" target="_blank" class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 hover:text-brand-cyan hover:bg-slate-700 transition-colors"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+                                <a href="${m.linkedin || '#'}" target="_blank" class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-slate-300 hover:text-brand-cyan hover:bg-slate-700 transition-colors"><i class="fa-brands fa-linkedin-in text-xs"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterMembers() {
+            const query = document.getElementById('memberSearch').value.toLowerCase().trim();
+            const blood = document.getElementById('bloodFilter').value;
+
+            const filtered = members.filter(m => {
+                const matchesQuery = m.name.toLowerCase().includes(query) || 
+                                     m.roll.toLowerCase().includes(query) || 
+                                     (m.hometown && m.hometown.toLowerCase().includes(query));
+                const matchesBlood = (blood === "ALL") || (m.blood === blood);
+                return matchesQuery && matchesBlood;
+            });
+            renderMembers(filtered);
+        }
+
+        document.getElementById('memberSearch').oninput = filterMembers;
+        document.getElementById('bloodFilter').onchange = filterMembers;
+
+        // View Student Lightbox
+        function viewStudentProfile(roll) {
+            const student = members.find(m => m.roll === roll);
+            if (!student) return;
+
+            document.getElementById('viewStdAvatar').src = student.avatar;
+            document.getElementById('viewStdName').textContent = student.name;
+            document.getElementById('viewStdRoll').textContent = student.roll;
+            document.getElementById('viewStdBlood').textContent = student.blood || 'N/A';
+            document.getElementById('viewStdPhone').textContent = student.phone || 'Not provided';
+            document.getElementById('viewStdEmail').textContent = student.email || 'Not provided';
+            document.getElementById('viewStdHometown').textContent = student.hometown || 'Not provided';
+            document.getElementById('viewStdHall').textContent = student.hall || 'Not provided';
+            document.getElementById('viewStdBio').textContent = student.bio || 'No bio provided.';
+            
+            document.getElementById('viewStdFb').href = student.facebook || '#';
+            document.getElementById('viewStdLn').href = student.linkedin || '#';
+
+            document.getElementById('viewStdEditBtn').onclick = () => {
+                closeModal('studentProfileModal');
+                editStudentProfile(student.roll);
+            };
+
+            openModal('studentProfileModal');
+        }
+
+        // Save / Submit Student Form
+        function saveStudentProfile(e) {
+            e.preventDefault();
+            const origRoll = document.getElementById('editOriginalRoll').value;
+            const name = document.getElementById('stdName').value.trim();
+            const roll = document.getElementById('stdRoll').value.trim();
+            const blood = document.getElementById('stdBlood').value;
+            const phone = document.getElementById('stdPhone').value.trim();
+            const email = document.getElementById('stdEmail').value.trim();
+            const facebook = document.getElementById('stdFacebook').value.trim();
+            const linkedin = document.getElementById('stdLinkedin').value.trim();
+            const hometown = document.getElementById('stdHometown').value.trim();
+            const hall = document.getElementById('stdHall').value.trim();
+            const bio = document.getElementById('stdBio').value.trim();
+
+            const fileInput = document.getElementById('stdPhotoFile');
+            const urlInput = document.getElementById('stdPhotoUrl').value.trim();
+
+            const alertBox = document.getElementById('studentFormAlert');
+
+            const commitData = (avatarSrc) => {
+                const updatedStudent = {
+                    roll,
+                    name,
+                    blood,
+                    phone: phone || '01700000000',
+                    email: email || `student${roll}@eee.mec.ac.bd`,
+                    avatar: avatarSrc || `https://api.dicebear.com/7.x/bottts/svg?seed=${roll}`,
+                    facebook: facebook || 'https://facebook.com',
+                    linkedin: linkedin || 'https://linkedin.com',
+                    hometown: hometown || 'Mymensingh',
+                    hall: hall || 'MEC Residence',
+                    bio: bio || 'EEE-18 Student Profile'
+                };
+
+                const existingIndex = members.findIndex(m => m.roll === (origRoll || roll));
+                if (existingIndex !== -1) {
+                    members[existingIndex] = updatedStudent;
+                } else {
+                    members.unshift(updatedStudent);
+                }
+
+                saveMembersToStorage();
+                filterMembers();
+
+                alertBox.classList.remove('hidden');
+                setTimeout(() => {
+                    alertBox.classList.add('hidden');
+                    closeModal('universalSubmitModal');
+                }, 1200);
+            };
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (evt) => commitData(evt.target.result);
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                commitData(urlInput);
+            }
+        }
+
+        function editStudentProfile(roll) {
+            const student = members.find(m => m.roll === roll);
+            if (!student) return;
+
+            document.getElementById('editOriginalRoll').value = student.roll;
+            document.getElementById('stdName').value = student.name;
+            document.getElementById('stdRoll').value = student.roll;
+            document.getElementById('stdBlood').value = student.blood || 'A+';
+            document.getElementById('stdPhone').value = student.phone || '';
+            document.getElementById('stdEmail').value = student.email || '';
+            document.getElementById('stdPhotoUrl').value = student.avatar || '';
+            document.getElementById('stdFacebook').value = student.facebook || '';
+            document.getElementById('stdLinkedin').value = student.linkedin || '';
+            document.getElementById('stdHometown').value = student.hometown || '';
+            document.getElementById('stdHall').value = student.hall || '';
+            document.getElementById('stdBio').value = student.bio || '';
+
+            openUniversalSubmitModal('student');
+        }
+
+        // 5. NOTICE BOARD STATE & FUNCTIONS
+        let notices = [
+            { id: 1, title: 'Power System Protection (PSP) Lab Schedule', category: 'ACADEMIC', date: 'Aug 14, 2026', author: 'CR / Dept Admin', body: 'The upcoming Power System Protection laboratory practical exam for EEE-18 will be held in High Voltage Lab 02. Attendance and printed sheets are mandatory.' },
+            { id: 2, title: 'Industrial Tour to Kaptai Power Plant', category: 'EVENT', date: 'Aug 02, 2026', author: 'Tour Committee', body: 'Registration for the Kaptai Hydroelectric Plant tour is now open. Confirm your seat with Roll 01 or Roll 12 by Monday.' },
+            { id: 3, title: 'Capstone Thesis Title Proposal Submission', category: 'PROJECT', date: 'Jul 28, 2026', author: 'Dept Coordinator', body: 'All project groups (3-4 members) must submit their project proposal slides on Google Classroom by the deadline.' }
+        ];
+
+        const savedNotices = localStorage.getItem('mec_eee18_notices');
+        if (savedNotices) {
+            try { notices = JSON.parse(savedNotices); } catch(e) {}
+        } else {
+            localStorage.setItem('mec_eee18_notices', JSON.stringify(notices));
+        }
+
+        let currentNoticeCategory = 'ALL';
+
+        function renderNotices() {
+            const grid = document.getElementById('noticeGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const filtered = notices.filter(n => currentNoticeCategory === 'ALL' || n.category === currentNoticeCategory);
+
+            filtered.forEach(n => {
+                const card = document.createElement('div');
+                card.className = "p-6 rounded-2xl glass-panel border border-slate-800 hover:border-brand-amber/50 transition-all group flex flex-col justify-between";
+                
+                let badgeClass = "bg-brand-blue/20 text-brand-cyan";
+                if (n.category === 'EVENT') badgeClass = "bg-amber-500/20 text-brand-amber";
+                if (n.category === 'PROJECT') badgeClass = "bg-emerald-500/20 text-emerald-400";
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-4">
+                            <span class="px-2.5 py-1 rounded-md font-bold ${badgeClass}">${n.category}</span>
+                            <span>${n.date}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-brand-amber transition-colors light:text-slate-900">
+                            ${n.title}
+                        </h3>
+                        <p class="text-slate-400 text-sm mt-2 line-clamp-3 light:text-slate-600">
+                            ${n.body}
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-mono">By ${n.author || 'Admin'}</span>
+                        <button onclick="readNotice('${n.title}', '${n.category}', '${n.author}', \`${n.body.replace(/`/g, '')}\`)" class="text-xs font-semibold text-brand-amber hover:underline flex items-center gap-1">
+                            Read Details <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterNotices(category) {
+            currentNoticeCategory = category;
+            renderNotices();
+        }
+
+        function readNotice(title, category, author, body) {
+            document.getElementById('noticeModalTitle').textContent = title;
+            document.getElementById('noticeModalTag').textContent = category;
+            document.getElementById('noticeModalAuthor').textContent = `Posted by ${author || 'Admin'}`;
+            document.getElementById('noticeModalBody').textContent = body;
+            openModal('noticeModal');
+        }
+
+        function handleNoticeSubmit(e) {
+            e.preventDefault();
+            const title = document.getElementById('noticeTitleInput').value.trim();
+            const category = document.getElementById('noticeCategoryInput').value;
+            const author = document.getElementById('noticeAuthorInput').value.trim() || 'Batch Admin';
+            const body = document.getElementById('noticeBodyInput').value.trim();
+            const alert = document.getElementById('noticeAlert');
+
+            notices.unshift({
+                id: Date.now(),
+                title,
+                category,
+                date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+                author,
+                body
+            });
+
+            localStorage.setItem('mec_eee18_notices', JSON.stringify(notices));
+            renderNotices();
+
+            alert.classList.remove('hidden');
+            setTimeout(() => {
+                alert.classList.add('hidden');
+                closeModal('universalSubmitModal');
+                e.target.reset();
+            }, 1200);
+        }
+
+        // 6. GALLERY STATE & FUNCTIONS
+        let galleryPhotos = [
+            { id: 1, title: 'Electrical Machines & Power Lab', tag: 'LAB MEMORIES', src: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80' },
+            { id: 2, title: 'MEC Campus Library Courtyard', tag: 'CAMPUS VIBES', src: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80' },
+            { id: 3, title: 'Microcontroller Fair Presentation', tag: 'EXHIBITION', src: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80' },
+            { id: 4, title: 'EEE Batch Cultural Festival', tag: 'CULTURAL', src: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80' },
+            { id: 5, title: 'Group Study & Lab Prep', tag: 'GROUP STUDY', src: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80' },
+            { id: 6, title: 'MATLAB Simulation Session', tag: 'LAB MEMORIES', src: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80' }
+        ];
+
+        const savedGallery = localStorage.getItem('mec_eee18_gallery_photos');
+        if (savedGallery) {
+            try { galleryPhotos = JSON.parse(savedGallery); } catch(e) {}
+        } else {
+            localStorage.setItem('mec_eee18_gallery_photos', JSON.stringify(galleryPhotos));
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            galleryPhotos.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = "group relative h-64 rounded-2xl overflow-hidden cursor-pointer border border-slate-800 shadow-lg";
+                card.onclick = () => openImageModal(item.src, `${item.title} (${item.tag})`);
+
+                card.innerHTML = `
+                    <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                        <span class="text-xs font-mono text-brand-cyan font-semibold uppercase tracking-wider">${item.tag}</span>
+                        <h4 class="text-white font-bold text-base mt-0.5">${item.title}</h4>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openImageModal(src, caption) {
+            document.getElementById('imageModalSrc').src = src;
+            document.getElementById('imageModalCaption').textContent = caption || '';
+            openModal('imageModal');
+        }
+
+        function handleAddPhotoSubmit(e) {
+            e.preventDefault();
+            const title = document.getElementById('photoTitleInput').value.trim();
+            const tag = document.getElementById('photoTagInput').value;
+            const fileInput = document.getElementById('photoFileInput');
+            const urlInput = document.getElementById('photoUrlInput').value.trim();
+            const alert = document.getElementById('photoAlert');
+
+            alert.classList.add('hidden');
+
+            const savePhotoAndClose = (src) => {
+                galleryPhotos.unshift({ id: Date.now(), title, tag, src });
+                localStorage.setItem('mec_eee18_gallery_photos', JSON.stringify(galleryPhotos));
+                renderGallery();
+                closeModal('universalSubmitModal');
+                e.target.reset();
+            };
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (evt) => savePhotoAndClose(evt.target.result);
+                reader.readAsDataURL(fileInput.files[0]);
+            } else if (urlInput) {
+                savePhotoAndClose(urlInput);
+            } else {
+                alert.classList.remove('hidden');
+            }
+        }
+
+        window.addEventListener('load', () => {
+            initFullSiteBgCanvas();
+            initTransformerCanvas();
+            initScopeCanvas();
+            renderMembers(members);
+            renderNotices();
+            renderGallery();
+
+            const totalElem = document.getElementById('statTotalStudents');
+            if (totalElem) totalElem.textContent = members.length;
+        });
+    </script>
+</body>
+</html>
